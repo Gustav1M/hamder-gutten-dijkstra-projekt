@@ -43,6 +43,7 @@ export class WeightedMatrixGraph {
     identicalNodes(n,m) {
         return n[0] === m[0] && n[1] === m[1];
     }
+    
 
     key(n) {
         return n[0] + ',' + n[1];

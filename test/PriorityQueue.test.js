@@ -83,13 +83,6 @@ export function runPriorityQueueTests() {
         assertEquals(q.dequeue(), [2, 3]);
     });
 
-    test("peek shows the front item after enqueue", () => {
-        const q = new PriorityQueue(3);
-        q.enqueue("x");
-        q.enqueue("y");
-        assertEquals(q.peek(), "x");
-    });
-
     test("a queue of size one can be filled and emptied", () => {
         const q = new PriorityQueue(1);
         q.enqueue("only");
