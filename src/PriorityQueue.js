@@ -34,27 +34,29 @@ export class PriorityQueue {
 }
 
     dequeue() {
-        let lowest = Infinity;
-        for (let i = 0; i < this.#count; i++) {
-            const index = (this.#first + i) % this.#arraySize;
-            lowest = Math.min(lowest, this.#data[index].priority);
+        let lowest = Infinity;     // sets lowest as infinity because we try to find the lowest and when we update variable it will be lower than infinity
+        for (let i = 0; i < this.#count; i++) {     // for every i smaller then the #count(elements in queue) it runs the following 2 lines
+            const index = (this.#first + i) % this.#arraySize; //calculates the next place in the queue by taking first and adding i and then dividing the result with the arraysize to get the leftover resulting in the next position in the array
+            lowest = Math.min(lowest, this.#data[index].priority); //compares lowest with the one reached in the queue and if its priority is smaller then lowest lowest is redefined
         } 
-        let target = this.#first;
-        for (let i = 0; i < this.#count; i++) {
-            const index = (this.#first + i) % this.#arraySize;
-            if (this.#data[index].priority === lowest) {
-              target = index;
-              break;
+        let target = this.#first; //defines target as #first
+        for (let i = 0; i < this.#count; i++) {  // same as before
+            const index = (this.#first + i) % this.#arraySize;  // again same as before
+            if (this.#data[index].priority === lowest) { // checks if the one reached in the queue is the same as the lowest
+              target = index; // redefines target as the lowest index
+              break; // stops the for loop
             }
         }
-        const entry = this.#data[target];
-        this.#data[target] = this.#data[this.#first];
-        this.#data[this.#first] = undefined;
-        this.#first += 1;
-        this.#first %= this.#arraySize;
-     this.#count -= 1;
+        const entry = this.#data[target]; // retrives the queue entry target and defines it as entry
 
-    return entry.item;
+        //following lines makes the values ready for the next call of the dequeue function
+        this.#data[target] = this.#data[this.#first]; //replaces the lowest-priorityentry with the front of the queue
+        this.#data[this.#first] = undefined; //undefines the first thus the next cycle of the det queue works as intented
+        this.#first += 1; //makes the value first 1 bigger
+        this.#first %= this.#arraySize; //makes sure that first never become bigger then arraysize
+     this.#count -= 1; //makes the count smaller because 
+
+    return entry.item; //returns the lowest priority item as its ready to get dequeued
 }
 
     isEmpty() {
