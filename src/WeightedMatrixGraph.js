@@ -52,5 +52,10 @@ export class WeightedMatrixGraph {
     numberOfNodes() {
         return this.#numCols * this.#numRows;
     }
+
+
+    function getWeight(g, n, m) {       // addition for shortestpathdijkstra to work
+        return g.valueAt(m);
+    }
 }
 
