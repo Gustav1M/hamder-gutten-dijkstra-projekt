@@ -5,8 +5,8 @@
 //
 // The method under test is neighbors(n):
 //   - Returns the nodes reachable from n in one step (up, down, left, right).
-//   - Only open cells (value 0) inside the grid are neighbors.
-//   - Blocked cells (value 1) and cells outside the grid are not neighbors.
+//   - Only unblocked cells (value >= 0) inside the grid are neighbors.
+//   - Blocked cells (value -1) and cells outside the grid are not neighbors.
 // ---------------------- //
 
 // Compares the returned neighbors regardless of their order.
@@ -54,20 +54,20 @@ export function runWeightedMatrixGraphTests() {
         assertEquals(g.neighbors([0, 0]), []);
     });
 
-    test("blocked cells are not returned as neighbors", () => {
+    test("blocked cells (-1) are not returned as neighbors", () => {
         const g = new WeightedMatrixGraph([
-            [0, 1, 0],
-            [0, 0, 1],
-            [1, 1, 0]
+            [0, -1, 0],
+            [0, 0, -1],
+            [-1, -1, 0]
         ], 3, 3);
         assertSameNeighbors(g.neighbors([1, 1]), [[1, 0]]);
     });
 
     test("a cell surrounded by walls has no neighbors", () => {
         const g = new WeightedMatrixGraph([
-            [0, 1, 0],
-            [1, 0, 1],
-            [0, 1, 0]
+            [0, -1, 0],
+            [-1, 0, -1],
+            [0, -1, 0]
         ], 3, 3);
         assertEquals(g.neighbors([1, 1]), []);
     });
@@ -75,5 +75,14 @@ export function runWeightedMatrixGraphTests() {
     test("neighbors in a one-row grid are left and right", () => {
         const g = new WeightedMatrixGraph([[0, 0, 0]], 1, 3);
         assertSameNeighbors(g.neighbors([0, 1]), [[0, 0], [0, 2]]);
+    });
+
+    test("getWeight returns the weight of the destination cell", () => {
+        const g = new WeightedMatrixGraph([
+            [7, 5],
+            [3, 9]
+        ], 2, 2);
+        assertEquals(g.getWeight([0, 0], [0, 1]), 5);
+        assertEquals(g.getWeight([0, 0], [1, 0]), 3);
     });
 }

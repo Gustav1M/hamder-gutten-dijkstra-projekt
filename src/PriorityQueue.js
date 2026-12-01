@@ -53,7 +53,7 @@ export class PriorityQueue {
         this.#data[target] = this.#data[this.#first]; //replaces the lowest-priorityentry with the front of the queue
         this.#data[this.#first] = undefined; //undefines the first thus the next cycle of the det queue works as intented
         this.#first += 1; //makes the value first 1 bigger
-        this.#first %= this.#arraySize; //makes sure that first never become bigger then arraysize
+        this.#first %= this.#arraySize; //makes sure the array never become bigger then arraysize
      this.#count -= 1; //makes the count smaller because 
 
     return entry.item; //returns the lowest priority item as its ready to get dequeued

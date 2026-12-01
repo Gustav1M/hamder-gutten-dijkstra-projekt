@@ -9,7 +9,7 @@
  * @template TNode
  * @param {TNode} s - Start node
  * @param {TNode} t - Terminal node
- * @param {object} g  - Graph object with the methods numberOfNodes(), key(), identicalNodes() and neighbors().
+ * @param {object} g  - Graph object with the methods numberOfNodes(), key(), identicalNodes() and neighbors(), getWeight.
  * @returns {TNode[]} An array of nodes forming the shortest ShortestPathASN from s to t,
  *   Returns an empty array if no ShortestPathASN from s to t exists.
  */
@@ -19,7 +19,7 @@ import { PriorityQueue } from "./PriorityQueue.js";
 
 //der skal mulighvis bruges export forand functionen
 
-function shortestPathDijkstra(s,t,g) {
+export function shortestPathDijkstra(s,t,g) {
     let costOfReachingNode = new Map();
     let comingFromNode = new Map();
     let completedNodes = new Set();
