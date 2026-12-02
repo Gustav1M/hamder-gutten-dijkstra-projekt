@@ -1,3 +1,4 @@
+
 /**
  * Finds the shortest path in an unweighted graph g from a start node s to a terminal node t using breadth-first search (BFS).
  *
@@ -17,7 +18,7 @@
  * @returns {TNode[]} An array of nodes forming the shortest path from s to t,
  *   Returns an empty array if no path from s to t exists.
  */
-function shortestPathBFS(s,t,g) {
+export function shortestPathBFS(s,t,g) {
     let path = [];
     let visitedSet = new Set();
     let prevMap = new Map();

@@ -1,24 +1,16 @@
-/**
- * we start with simpply copying and pasting the shortest ShortestPathASN bfs and working from there.
- * 
- * we have taking the privilege to copy the following also from shortestShortestPathASNbfs because its was a rather good despriction.
- * 
- * 
- * The type of a node is not fixed here: it is defined by the graph type of g, so any node representation is allowed as long as the graph supports it.
- * 
- * @template TNode
- * @param {TNode} s - Start node
- * @param {TNode} t - Terminal node
- * @param {object} g  - Graph object with the methods numberOfNodes(), key(), identicalNodes() and neighbors(), getWeight.
- * @returns {TNode[]} An array of nodes forming the shortest ShortestPathASN from s to t,
- *   Returns an empty array if no ShortestPathASN from s to t exists.
- */
-
 import { PriorityQueue } from "./PriorityQueue.js";
 
-
-//der skal mulighvis bruges export forand functionen
-
+/**
+ * Finds the shortest path from s to t in a weighted graph using Dijkstra's algorithm.
+ * The graph must provide key(), identicalNodes(), neighbors(), and getWeight().
+ * Edge weights must be non-negative.
+ *
+ * @template TNode
+ * @param {TNode} s - Start node.
+ * @param {TNode} t - Terminal node.
+ * @param {object} g - Graph providing key(), identicalNodes(), neighbors(), and getWeight().
+ * @returns {TNode[]} The shortest path from s to t, or an empty array if no path exists.
+ */
 export function shortestPathDijkstra(s,t,g) {
     let costOfReachingNode = new Map();
     let comingFromNode = new Map();
