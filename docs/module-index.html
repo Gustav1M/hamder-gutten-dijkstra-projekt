@@ -38,26 +38,27 @@
     <div class="container-overview">
     
         
-            <div class="description"><p>Entry point for the shortest-path-exercise npm package.</p>
+            <div class="description"><p>Entry point for the shortest-path-dijkstra npm package.</p>
 <p>Exports the core building blocks for implementing a pathfinding library
 for computer games:</p>
 <ul>
-<li>BinaryMatrixGraph — a grid graph backed
+<li><a href="WeightedMatrixGraph_WeightedMatrixGraph.html">WeightedMatrixGraph</a> — a grid graph backed
 by a 2D binary matrix.</li>
-<li><a href="shortestPathBFS.html">shortestPathBFS</a> — breadth-first search for
-the shortest path in an unweighted graph.</li>
+<li><a href="shortestPathDijkstra.html">shortestPathDijkstra</a> — Find the shortest path useing Dijkstras
+pathfinding</li>
 </ul>
 <p>Example usage:</p>
-<pre class="prettyprint source lang-js"><code>  import { BinaryMatrixGraph, shortestPathBFS } from 'shortest-path-exercise';
+<pre class="prettyprint source lang-js"><code>  import { WeightedMatrixGraph, shortestPathDijkstra } from 'shortest-path-dijkstra';
 
-  
+  // -1 = wall, 0 or higher = cost of stepping onto the cell
   const grid = [
-      [0, 1, 0], 
-      [0, 0, 0],
-      [1, 0, 0]
+      [ 0, -1,  0],
+      [ 0,  5,  0],
+      [-1,  0,  0]
   ];
-  const graph = new BinaryMatrixGraph(grid, 3, 3);
-  const path = shortestPathBFS([0, 0], [2, 2], graph);
+  const graph = new WeightedMatrixGraph(grid, 3, 3);
+  const path = shortestPathDijkstra([0, 0], [2, 2], graph);
+</code></pre>
 </code></pre></div>
         
 

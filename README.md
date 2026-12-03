@@ -1,37 +1,81 @@
+# Weighted Shortest Path
 
-# Skabelon til Biblioteksmodul - Afleveringsprojekt 02
+A small JavaScript library for finding the cheapest path through a grid where every cell has a cost. It uses Dijkstra's algorithm and a priority queue, and it works on grids with walls.
 
-Frederikssund Gymnasium - Programmering B - 2026
+## Introduction
 
-Forløb 15: Algoritmer og Datastrukturer
+Weighted Shortest Path finds the cheapest route between two cells in a 2D grid. Each cell has a weight, which is the cost of stepping onto it:
 
-## Fremgangsmåde
+- `-1` is a wall that cannot be entered
+- `0` or higher is a walkable cell, where the number is the cost of entering it
 
-### Implementering og test
+Unlike a plain breadth-first search, which only counts steps, the library can choose a longer route if it is cheaper overall. This is useful for things like terrain, where a road is cheap and a swamp is expensive.
 
-1. I skal `forke` dette repository og `clone` det til jeres computere.
-2. I skal kopiere jeres implementerede filer fra `shortest-path-exercise`-repositoriet til dette.
-3. I skal skrive test-cases i de nye filer [PriorityQueue.test.js](test/PriorityQueue.test.js) og [WeightedMatrixGraph.test.js](test/WeightedMatrixGraph.test.js). I kan kopiere koden fra de tidligere filer og ændre det der er nødvendigt.
-4. I skal implementere klasserne `PriorityQueue` og `WeightedMatrixGraph` i filerne [PriorityQueue.js](src/PriorityQueue.js) og [WeightedMatrixGraph.js](src/WeightedMatrixGraph.js). I kan kopiere koden fra de tidligere filer og ændre det der er nødvendigt.
-5. I skal implementere funktionen `shortestPathDijkstra()` i filen [shortestPathDijkstra.js](src/shortestPathDijkstra.js) ved brug af pseudokoden i [algorithms.md](algorithms.md).
+The library exports:
 
-### Dokumentation og udgivelse
+- `WeightedMatrixGraph`: a grid graph with weights on the cells
+- `shortestPathDijkstra(s, t, g)`: finds the cheapest path from `s` to `t` in a graph `g`
 
-1. Skriv JSDoc kommentarer til alle klasser/metoder/funktioner i biblioteksmodulet, især dem der er en del af jeres API.
-2. Sæt et `@ignore`-tag på de klasser/funktioner/metoder som ikke er en del af jeres API. Se [jsdoc.app/tags-ignore](https://jsdoc.app/tags-ignore).
-3. Kør `npm run docs` for at generere dokumentationshjemmesiden i [index.html](docs/index.html)-filen i [docs](docs)-mappen.
-4. Giv jeres npm-pakke et andet navn og beskrivelse i filen [package.json](package.json), og opdater versionsnummeret når I laver nye versioner/udgivelser.
-5. Slet det der står i [README.md](README.md)-filen, og skriv i stedet en README-fil der introducerer jeres biblioteksmodul. Se [github.com/qiao/PathFinding.js](https://github.com/qiao/PathFinding.js/) og for inspiration.
-6. Sæt demo-mappen på GitHub-Pages.
+Links:
 
-### README-filens struktur
+- Demo: https://gustav1m.github.io/hamder-gutten-dijkstra-projekt/
+- Tower Defence game that uses the library:  [https://github.com/Gustav1M/tower-defence-alexander-projekt2]
+- API documentation  [https://gustav1m.github.io/hamder-gutten-dijkstra-projekt/docs/index.html](docs/index.html)
+## Installation
 
-1. Navn på jeres biblioteksmodul.
-2. Introduction: Hvad gør jeres biblioteksmodul. Inkludér et link til demoen samt jeres udvidede Tower Defence-spil der bruger biblioteksmodulet.
-3. Installation: Hvordan installerer man biblioteksmodulet
-4. How to use: Hvordan bruger man biblioteksmodulet.
-5. Contributors: Hvem der har udviklet biblioteksmodulet.
+Install directly from GitHub:
 
-## Brug af AI
+```bash
+npm install github:Gustav1M/hamder-gutten-dijkstra-projekt
+```
 
-I må **ikke** bruge AI til at generere kode til biblioteksmodulet, heller ikke med en Agentic Engineering tilgang.
+
+The library is an ES module, so use `import` (not `require`) and make sure your project has `"type": "module"` in `package.json`, or run it in the browser with `<script type="module">`.
+
+## How to use
+
+```javascript
+import { WeightedMatrixGraph, shortestPathDijkstra } from 'YOUR-PACKAGE-NAME';
+
+// -1 = wall, 0 or higher = cost of stepping onto the cell
+const grid = [
+    [ 0, -1,  0],
+    [ 0,  5,  0],
+    [-1,  0,  0]
+];
+
+const graph = new WeightedMatrixGraph(grid, 3, 3);
+const path = shortestPathDijkstra([0, 0], [2, 2], graph);
+
+console.log(path);
+// [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]]
+```
+
+Nodes are `[row, column]` arrays. The result is an array of nodes from the start to the terminal (both included). If there is no route, the result is an empty array `[]`.
+
+### Notes
+
+- The cost of a path is the sum of the weights of every cell you step **onto**. The starting cell is not counted.
+- Movement is up, down, left and right. There is no diagonal movement.
+- Weights must not be negative, except `-1`, which means a wall.
+
+### Using your own graph
+
+`shortestPathDijkstra` does not depend on grids. It works on any graph object that provides these methods:
+
+| Method | Description |
+| --- | --- |
+| `key(n)` | A unique string or number for node `n` |
+| `identicalNodes(a, b)` | `true` if `a` and `b` are the same node |
+| `neighbors(n)` | The nodes reachable from `n` in one step |
+| `getWeight(n, m)` | The non-negative cost of stepping from `n` to `m` |
+| `numberOfNodes()` | The total number of nodes in the graph |
+
+## Running the tests
+
+The tests run in the browser. Open [tests.html](test/tests.html) to run them.
+
+## Contributors
+
+- Gustav ([@Gustav1M](https://github.com/Gustav1M))
+- Alexander ([@Alexandervaar](https://github.com/Alexandervaar))
