@@ -61,9 +61,3 @@ export function shortestPathDijkstra(s,t,g) {
     }    
 return [];
 }
-
-
-
-// link for alexander if he needs help understanding
-// https://claude.ai/chat/3463d965-cf50-47d1-b2e1-dadb43562266
-
