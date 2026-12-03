@@ -1,7 +1,7 @@
 
 import { describe, test, assertEquals } from './testUtils.js';
 import { WeightedMatrixGraph } from '../src/WeightedMatrixGraph.js';
-import { shortestPathDijkstra } from '../src/shortestParthDijkstra.js';
+import { shortestPathDijkstra } from '../src/shortestPathDijkstra.js';
 
 export function runShortestPathDijkstraTests() {
     describe("shortestPathDijkstra");
