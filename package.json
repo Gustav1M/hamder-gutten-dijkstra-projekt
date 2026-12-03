@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "test": "node test/runTests.js",
-    "docs": "jsdoc -c jsdoc.json"
+    "docs": "jsdoc -c jsdoc.json && node scripts/prepare-docs.js"
   },
   "keywords": [
     "pathfinding",
