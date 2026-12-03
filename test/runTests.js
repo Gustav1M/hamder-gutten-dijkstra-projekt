@@ -8,6 +8,7 @@ import { runBinaryMatrixGraphTests } from './BinaryMatrixGraph.test.js';
 import { runPriorityQueueTests } from './PriorityQueue.test.js';
 import { runWeightedMatrixGraphTests } from './WeightedMatrixGraph.test.js';
 import { testPassedCount, testFailedCount } from './testUtils.js';
+import { runShortestPathDijkstraTests } from './shortestPathDijkstra.test.js';
 
 runTests();
 
@@ -17,6 +18,7 @@ function runTests() {
     runBinaryMatrixGraphTests();
     runPriorityQueueTests();
     runWeightedMatrixGraphTests();
+    runShortestPathDijkstraTests();
     console.log("== " + testPassedCount + " passed, " + testFailedCount + " failed ==");
 }
 
